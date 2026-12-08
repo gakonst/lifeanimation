@@ -2,7 +2,7 @@
 
 Artificial life where every cell has its own recurrent neural network brain. Cells live on a toroidal grid with an energy field, moving suns, chemical signals, predation, mitosis with per-weight mutation, and death. No fitness function is written in: whatever survives and divides is what evolves.
 
-**Live (WebGPU):** https://gakonst.github.io/lifeanimation/
+**Live (WebGPU):** https://lifeanimation.pages.dev/
 
 Inspired by [this post](https://x.com/fraserpricee/status/2129943442667262031).
 
