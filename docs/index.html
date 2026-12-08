@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lifeanimation — evolving RNN cells on WebGPU</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3eee0; overflow: hidden; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: #2b2822; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; touch-action: none; }
+  #panel { position: fixed; top: 12px; left: 12px; background: rgba(243,238,224,.88); backdrop-filter: blur(6px); border: 1px solid rgba(0,0,0,.12); border-radius: 8px; padding: 10px 12px; max-width: 380px; }
+  #stats { white-space: pre; margin: 6px 0; }
+  #info { opacity: .6; margin-top: 6px; }
+  #err { display: none; position: fixed; bottom: 12px; left: 12px; right: 12px; background: #3a1d1d; color: #fdd; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  select, input, button { font: inherit; }
+  input[type=number] { width: 60px; }
+  h1 { font-size: 13px; margin: 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>lifeanimation</h1>
+  <div>Every cell has its own evolving recurrent brain. Energy, signals, sun, predation, mitosis with mutation, death. All on your GPU.</div>
+  <div id="stats">starting…</div>
+  <div class="row">
+    <button id="pause">pause</button>
+    <label>steps/frame <input id="spf" type="range" min="1" max="16"> <span id="spfv"></span></label>
+  </div>
+  <div class="row">
+    <label>grid <select id="n"><option>256</option><option>512</option><option>768</option><option>1024</option><option>1536</option><option>2048</option></select></label>
+    <label>hidden <select id="h"><option>8</option><option>16</option><option>32</option><option>64</option></select></label>
+    <label>seed <input id="seed" type="number"></label>
+    <button id="go">restart</button>
+  </div>
+  <div id="info"></div>
+  <div style="opacity:.6">scroll to zoom · drag to pan · double-click to fit · <a href="https://github.com/gakonst/lifeanimation">source</a></div>
+</div>
+<div id="err"></div>
+<script type="module" src="sim.js"></script>
+</body>
+</html>
